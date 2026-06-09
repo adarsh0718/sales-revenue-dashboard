@@ -1,0 +1,11 @@
+Order ID,Date,Product,Category,Region,Sales Representative,Quantity,Unit Price,Total Price,Profit
+1001,01-01-2025,Laptop,Electronics,South,Ravi,2,50000,100000,20000
+1002,03-01-2025,Mobile,Electronics,North,Kiran,3,25000,75000,15000
+1003,05-01-2025,Printer,Office,East,Arun,1,15000,15000,3000
+1004,08-01-2025,Keyboard,Accessories,West,Priya,5,1500,7500,1500
+1005,10-01-2025,Monitor,Electronics,South,Ravi,2,12000,24000,4800
+1006,12-01-2025,Mouse,Accessories,North,Kiran,10,500,5000,1000
+1007,15-01-2025,Speaker,Electronics,East,Arun,4,3000,12000,2400
+1008,18-01-2025,Webcam,Electronics,West,Priya,3,2500,7500,1500
+1009,20-01-2025,SSD,Electronics,South,Ravi,2,8000,16000,3200
+1010,22-01-2025,Router,Networking,North,Kiran,4,3500,14000,2800
