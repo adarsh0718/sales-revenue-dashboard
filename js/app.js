@@ -1,7 +1,7 @@
 // Main orchestration file to wire up DataStore, File Uploads, Table pagination/sorting, and View rendering.
 
 import { dataStore } from './dataStore.js';
-import { sampleData } from './sampleData.js';
+import { sampleData, generateDatabaseData } from './sampleData.js';
 import { parseUploadedFile } from './dataParser.js';
 import { initFiltersUI, updateFilterPills } from './filters.js';
 import { initCharts, updateChartsData } from './charts.js';
@@ -20,6 +20,7 @@ let tableState = {
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Initialize UI component styles and hooks
     initUploadHandlers();
+    initDatabaseModalHandlers();
     
     // 2. Load the initial sample data into the store
     dataStore.setData(sampleData);
@@ -331,3 +332,143 @@ function renderTable(filteredData) {
         tableBody.appendChild(tr);
     });
 }
+
+/**
+ * Handle Database connection triggers, query execution simulation, and terminal console logs
+ */
+function initDatabaseModalHandlers() {
+    const btnDbConnect = document.querySelector('#btn-db-connect');
+    const dbModal = document.querySelector('#db-modal');
+    const dbModalClose = document.querySelector('#db-modal-close-btn');
+    const dbSubmitBtn = document.querySelector('#db-connect-submit');
+    const dbForm = document.querySelector('#db-connection-form');
+    const dbConsole = document.querySelector('#db-console-log');
+    const dbConsoleText = document.querySelector('#db-console-text');
+    
+    if (!btnDbConnect || !dbModal || !dbModalClose || !dbSubmitBtn) return;
+
+    // Open Modal
+    btnDbConnect.addEventListener('click', () => {
+        dbModal.classList.add('active');
+        dbConsole.style.display = 'none';
+        dbConsoleText.innerHTML = '';
+        dbSubmitBtn.disabled = false;
+        dbSubmitBtn.innerHTML = '⚡ Connect & Execute Query';
+        // Enable inputs
+        enableFormInputs(dbForm, true);
+    });
+
+    // Close Modal
+    const closeModal = () => {
+        dbModal.classList.remove('active');
+    };
+
+    dbModalClose.addEventListener('click', closeModal);
+    
+    // Close on overlay click
+    dbModal.addEventListener('click', (e) => {
+        if (e.target === dbModal) {
+            closeModal();
+        }
+    });
+
+    // Form submission connection simulator
+    dbSubmitBtn.addEventListener('click', async () => {
+        const engine = document.querySelector('#db-engine').value;
+        const connString = document.querySelector('#db-conn-string').value.trim();
+        const query = document.querySelector('#db-query').value.trim();
+        const timeoutVal = parseInt(document.querySelector('#db-timeout').value, 10) || 3000;
+        
+        if (!connString || !query) {
+            alert("Connection string and SQL query are required!");
+            return;
+        }
+
+        // Disable all inputs
+        enableFormInputs(dbForm, false);
+        dbSubmitBtn.disabled = true;
+        dbSubmitBtn.innerHTML = '🔌 Connecting to database server...';
+
+        // Show terminal console
+        dbConsole.style.display = 'block';
+        dbConsoleText.innerHTML = '';
+
+        // Generate data based on engine
+        const simulatedData = generateDatabaseData(engine);
+
+        // Helper to get formatted local time
+        const getLogTime = () => {
+            const now = new Date();
+            return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+        };
+
+        // Helper to append log line
+        const appendConsoleLine = (text, type = '') => {
+            const line = document.createElement('div');
+            line.className = `db-console-line ${type}`;
+            line.textContent = text;
+            dbConsoleText.appendChild(line);
+            // Scroll to bottom
+            dbConsole.querySelector('.db-console-body').scrollTop = dbConsoleText.scrollHeight;
+        };
+
+        // Steps for connection log simulation
+        const steps = [
+            { text: `[${getLogTime()}] parsing connection string URI...`, delay: 200, type: 'info' },
+            { text: `[${getLogTime()}] connecting to host resolved at ${connString.split('@')[1]?.split(':')[0] || 'localhost'}...`, delay: 400 },
+            { text: `[${getLogTime()}] establishing secure TLS 1.3 socket handshake...`, delay: 500 },
+            { text: `[${getLogTime()}] successfully connected to ${engine.toUpperCase()} server. version: ${engine === 'postgresql' ? '15.2 (Ubuntu)' : engine === 'mysql' ? '8.0.32' : '3.41.2'}`, delay: 400, type: 'info' },
+            { text: `[${getLogTime()}] compiling query and calculating SQL query analyzer cost...`, delay: 500 },
+            { text: `[${getLogTime()}] executing: ${query.length > 60 ? query.substring(0, 57) + '...' : query}`, delay: 600 },
+            { text: `[${getLogTime()}] query execution complete. scanning rows...`, delay: 300 },
+            { text: `[${getLogTime()}] retrieved ${simulatedData.length} records in ${((timeoutVal - 800) / 1000).toFixed(2)}s. checking column layouts...`, delay: 400, type: 'info' },
+            { text: `[${getLogTime()}] SUCCESS: schema matches. ingesting dataset into DataStore.`, delay: 400, type: 'info' }
+        ];
+
+        // Execute typing sequence
+        let currentStepIndex = 0;
+        const executeNextStep = () => {
+            if (currentStepIndex < steps.length) {
+                const step = steps[currentStepIndex];
+                setTimeout(() => {
+                    appendConsoleLine(step.text, step.type || '');
+                    currentStepIndex++;
+                    executeNextStep();
+                }, step.delay);
+            } else {
+                // Done simulation: Apply data
+                setTimeout(() => {
+                    dataStore.setData(simulatedData);
+                    initFiltersUI();
+                    updateFilterPills();
+                    
+                    // Show a toast or notification success message
+                    const uploadZoneText = document.querySelector('#drop-zone .upload-text');
+                    if (uploadZoneText) {
+                        const originalText = uploadZoneText.innerHTML;
+                        uploadZoneText.innerHTML = `🎉 Loaded <b>${simulatedData.length}</b> rows from ${engine.toUpperCase()}!`;
+                        setTimeout(() => {
+                            uploadZoneText.innerHTML = originalText;
+                        }, 4000);
+                    }
+                    
+                    closeModal();
+                }, 800);
+            }
+        };
+
+        // Start typing
+        executeNextStep();
+    });
+}
+
+/**
+ * Helper to disable/enable form inputs
+ */
+function enableFormInputs(formElement, enable) {
+    const elements = formElement.querySelectorAll('input, select, textarea, button');
+    elements.forEach(el => {
+        el.disabled = !enable;
+    });
+}
+

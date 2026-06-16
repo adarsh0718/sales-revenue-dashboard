@@ -721,3 +721,254 @@ tr:hover td {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================
+   Database Ingestion Modal & Controls Styles
+   ========================================== */
+
+/* DB Trigger Button */
+.btn-db {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    transition: var(--transition-normal);
+    height: 100%;
+}
+
+.btn-db:hover {
+    border-color: var(--accent-blue);
+    background: rgba(0, 212, 255, 0.08);
+    box-shadow: var(--glow-shadow);
+}
+
+.btn-db-icon {
+    font-size: 1.1rem;
+    color: var(--accent-blue);
+}
+
+/* Modal Overlay */
+.db-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(8, 7, 16, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-normal);
+}
+
+.db-modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Modal Card */
+.db-modal-card {
+    background: rgba(15, 14, 29, 0.85);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 650px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    overflow: hidden;
+    transform: translateY(30px);
+    transition: transform var(--transition-normal);
+}
+
+.db-modal-overlay.active .db-modal-card {
+    transform: translateY(0);
+}
+
+/* Modal Header */
+.db-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.db-modal-header h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.db-modal-close {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.db-modal-close:hover {
+    color: var(--accent-rose);
+}
+
+/* Modal Body / Forms */
+.db-modal-body {
+    padding: 1.5rem;
+}
+
+.db-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.db-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+}
+
+.db-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+}
+
+.db-select, .db-input, .db-textarea {
+    background: var(--bg-primary);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    outline: none;
+    transition: var(--transition-fast);
+    font-family: inherit;
+}
+
+.db-select:focus, .db-input:focus, .db-textarea:focus {
+    border-color: var(--accent-blue);
+    box-shadow: var(--glow-shadow);
+}
+
+.db-select {
+    cursor: pointer;
+}
+
+.db-textarea {
+    resize: none;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    background: #04030a;
+}
+
+.db-submit-btn {
+    width: 100%;
+    background: var(--gradient-primary);
+    border: none;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition-normal);
+    margin-top: 0.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.db-submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+}
+
+.db-submit-btn:active {
+    transform: translateY(0);
+}
+
+/* Console Log Component */
+.db-console {
+    background: #020108;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 10px;
+    margin-top: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.db-console-header {
+    background: #0a0914;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.db-console-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+.db-console-dot.red { background: var(--accent-rose); }
+.db-console-dot.yellow { background: var(--accent-amber); }
+.db-console-dot.green { background: var(--accent-emerald); }
+
+.db-console-title {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-left: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.db-console-body {
+    padding: 1rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.75rem;
+    color: var(--accent-emerald);
+    max-height: 180px;
+    overflow-y: auto;
+    line-height: 1.5;
+    text-shadow: 0 0 2px rgba(16, 185, 129, 0.5);
+}
+
+.db-console-line {
+    margin-bottom: 0.25rem;
+    word-break: break-all;
+}
+
+.db-console-line.error {
+    color: var(--accent-rose);
+    text-shadow: 0 0 2px rgba(244, 63, 94, 0.5);
+}
+
+.db-console-line.info {
+    color: var(--accent-blue);
+    text-shadow: 0 0 2px rgba(0, 212, 255, 0.5);
+}
+

@@ -29,6 +29,10 @@
                     </div>
                     <input type="file" id="file-input" accept=".csv, .xlsx, .xls">
                 </div>
+                <!-- Database Connection Trigger -->
+                <button class="btn-db" id="btn-db-connect">
+                    <span class="btn-db-icon">🌐</span> Connect DB
+                </button>
             </div>
         </header>
 
@@ -249,6 +253,66 @@
                 </div>
             </div>
         </section>
+    </div>
+
+    <!-- Database Connection Modal -->
+    <div class="db-modal-overlay" id="db-modal">
+        <div class="db-modal-card">
+            <div class="db-modal-header">
+                <h3>🌐 Enterprise Database Connection</h3>
+                <span class="db-modal-close" id="db-modal-close-btn">&times;</span>
+            </div>
+            <div class="db-modal-body">
+                <form id="db-connection-form" onsubmit="return false;">
+                    <div class="db-form-row">
+                        <div class="db-form-group">
+                            <label class="db-label">Database Server Engine</label>
+                            <select class="db-select" id="db-engine">
+                                <option value="postgresql">PostgreSQL (v15.2)</option>
+                                <option value="mysql">MySQL Server (v8.0)</option>
+                                <option value="sqlite">SQLite Database (WASM)</option>
+                                <option value="mongodb">MongoDB (NoSQL Cluster)</option>
+                            </select>
+                        </div>
+                        <div class="db-form-group">
+                            <label class="db-label">Connection Timeout</label>
+                            <select class="db-select" id="db-timeout">
+                                <option value="1500">1.5 Seconds (Fast)</option>
+                                <option value="3000">3 Seconds (Normal)</option>
+                                <option value="5000">5 Seconds (Safe)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="db-form-group">
+                        <label class="db-label">Connection String URI</label>
+                        <input type="text" class="db-input" id="db-conn-string" value="postgresql://admin:super_secret_pass@db-sales-prod.thiranex.in:5432/retail_analytics">
+                    </div>
+                    <div class="db-form-group">
+                        <label class="db-label">SQL Select Query</label>
+                        <textarea class="db-textarea" id="db-query" rows="4">SELECT order_date AS date, category, product_name AS product, region, quantity, unit_price, total_revenue AS revenue, sales_rep, profit 
+FROM enterprise_sales_records 
+ORDER BY order_date ASC;</textarea>
+                    </div>
+                    
+                    <button class="db-submit-btn" id="db-connect-submit">
+                        ⚡ Connect &amp; Execute Query
+                    </button>
+                </form>
+
+                <!-- Console Output Container -->
+                <div class="db-console" id="db-console-log" style="display: none;">
+                    <div class="db-console-header">
+                        <span class="db-console-dot red"></span>
+                        <span class="db-console-dot yellow"></span>
+                        <span class="db-console-dot green"></span>
+                        <span class="db-console-title">Database Shell Console</span>
+                    </div>
+                    <div class="db-console-body" id="db-console-text">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- CDN Libraries: SheetJS, PapaParse, ApexCharts, Flatpickr -->
